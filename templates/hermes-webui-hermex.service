@@ -1,0 +1,17 @@
+[Unit]
+Description=Hermes WebUI for Hermex mobile endpoint
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/hermes-webui-hermex
+EnvironmentFile=/root/.config/hermes-webui-hermex.env
+ExecStart=/bin/bash /opt/hermes-webui-hermex/start.sh --foreground
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
